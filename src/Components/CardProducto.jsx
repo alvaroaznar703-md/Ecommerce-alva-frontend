@@ -3,13 +3,15 @@ import { useCarritoStore } from "../store/carritoStore";
 import { Link } from "react-router-dom";
 import styles from "./CardProducto.module.css";
 
+const API_URL = import.meta.env.VITE_API_BASE_URL;
+
 export const CardProducto = () => {
 
   const {
     data: productos,
     cargando,
     error
-  } = useFetch("http://localhost:3000/api/productos");
+  } = useFetch(`${API_URL}/api/productos`);
 
   const agregarProductos = useCarritoStore(
     (state) => state.agregarProductos
@@ -20,9 +22,6 @@ export const CardProducto = () => {
     : Array.isArray(productos?.productos)
       ? productos.productos
       : [];
-
-  console.log("Productos recibidos:", listaProductos);
-  
 
   if (cargando) {
     return (
@@ -47,53 +46,54 @@ export const CardProducto = () => {
       <h2 className={styles.titulo}>Productos disponibles:</h2>
 
       <div className={styles.grid}>
-
         {listaProductos.length > 0 ? (
-          listaProductos.map((producto) => (
+          listaProductos.map((producto) => {
 
-            <div className={styles.card} key={producto.id}>
+            const imagenURL = producto.imagen?.startsWith("http")
+              ? producto.imagen
+              : `${API_URL}${producto.imagen}`;
 
-              <img
-                src={producto.imagen}
-                alt={producto.nombre}
-                className={styles.imagen}
-              />
+            return (
+              <div className={styles.card} key={producto.id}>
 
-              <div className={styles.info}>
+                <img
+                  src={imagenURL}
+                  alt={producto.nombre}
+                  className={styles.imagen}
+                />
 
-                <h3>{producto.nombre}</h3>
+                <div className={styles.info}>
+                  <h3>{producto.nombre}</h3>
 
-                <p className={styles.precio}>
-                  ${producto.precio}
-                </p>
+                  <p className={styles.precio}>
+                    ${producto.precio}
+                  </p>
 
-                <Link
-                  to={`/productos/${producto.id}`}
-                  className={styles.detalle}
-                >
-                  Ver detalle
-                </Link>
+                  <Link
+                    to={`/productos/${producto.id}`}
+                    className={styles.detalle}
+                  >
+                    Ver detalle
+                  </Link>
 
-                <button
-                  onClick={() => agregarProductos({
-                    id: producto.id,
-                    nombre: producto.nombre,
-                    precio: producto.precio,
-                    imagen: producto.imagen
-                  })}
-                  className={styles.boton}
-                >
-                  Agregar al carrito
-                </button>
-
+                  <button
+                    onClick={() => agregarProductos({
+                      id: producto.id,
+                      nombre: producto.nombre,
+                      precio: producto.precio,
+                      imagen: imagenURL
+                    })}
+                    className={styles.boton}
+                  >
+                    Agregar al carrito
+                  </button>
+                </div>
               </div>
-            </div>
-
-          ))
+            );
+          })
         ) : (
           <p>No hay productos disponibles.</p>
         )}
-
       </div>
     </div>
   );
