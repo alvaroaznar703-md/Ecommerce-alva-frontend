@@ -11,7 +11,7 @@ export const CardProducto = () => {
     data: productos,
     cargando,
     error
-  } = useFetch("http://localhost:3000/api/productos");
+  } = useFetch(`${API_URL}/api/productos`);
 
   const agregarProductos = useCarritoStore(
     (state) => state.agregarProductos
@@ -49,7 +49,7 @@ export const CardProducto = () => {
   {listaProductos.length > 0 ? (
     listaProductos.map((producto) => {
 
-      const imagenURL = `http://localhost:3000${producto.imagen}`;
+      const imagenURL = `${API_URL}${producto.imagen}`;
 
       return (
         <div className={styles.card} key={producto.id}>
