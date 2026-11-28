@@ -3,7 +3,7 @@ import { useCarritoStore } from "../store/carritoStore";
 import { Link } from "react-router-dom";
 import styles from "./CardProducto.module.css";
 
-const API_URL = import.meta.env.VITE_API_BASE_URL;
+
 
 export const CardProducto = () => {
 
