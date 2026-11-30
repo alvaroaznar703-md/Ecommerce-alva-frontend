@@ -11,7 +11,9 @@ const agregarProductos = useCarritoStore(
 const { id } = useParams();
  const navigate = useNavigate();
 
-const {data, cargando, error}= useFetch(`http://localhost:3000/api/productos/${id}`)
+ const API_URL = import.meta.env.VITE_API_BASE_URL;
+
+const {data, cargando, error}= useFetch( `${API_URL}/api/productos/${id}`)
 const producto = data?.producto;
 
  if (cargando){
@@ -47,7 +49,7 @@ return (
 
         <img
             className={styles.imagenDetalle}
-            src={`http://localhost:3000${producto.imagen}`}
+            src={`${API_URL}${producto.imagen}`}
             alt={producto.nombre}
         />
 

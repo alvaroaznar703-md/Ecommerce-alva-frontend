@@ -3,7 +3,7 @@ import { useCarritoStore } from "../store/carritoStore";
 import { Link } from "react-router-dom";
 import styles from "./CardProducto.module.css";
 
-
+const API_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const CardProducto = () => {
 
@@ -11,7 +11,7 @@ export const CardProducto = () => {
     data: productos,
     cargando,
     error
-  } = useFetch("http://localhost:3000/api/productos");
+  } = useFetch(`${API_URL}/api/productos`);
 
   const agregarProductos = useCarritoStore(
     (state) => state.agregarProductos
@@ -49,7 +49,7 @@ export const CardProducto = () => {
   {listaProductos.length > 0 ? (
     listaProductos.map((producto) => {
 
-      const imagenURL = `http://localhost:3000${producto.imagen}`;
+       const imagenURL = `${API_URL}${producto.imagen}`;
 
       return (
         <div className={styles.card} key={producto.id}>
